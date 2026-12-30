@@ -687,7 +687,7 @@ int main() {
 }
 ```
 
-Build it with the package that `pip install httpp` put in your Python environment (`httpp::core` is the HTTP stack; `httpp::utils` is the base library without it: logging, `path`, the progress bar, SHA-256,
+Build it with the package that `pip install httpp` put in your Python environment (`httpp::httpp` is the HTTP stack; `httpp::utils` is the base library without it: logging, `path`, the progress bar, SHA-256,
 environment variables and `.env` files, terminal colors):
 
 ```cmake
@@ -701,7 +701,7 @@ execute_process(COMMAND ${Python3_EXECUTABLE} -c "import httpp; print(httpp.get_
 find_package(httpp CONFIG REQUIRED)
 
 add_executable(app main.cpp)
-target_link_libraries(app PRIVATE httpp::core)
+target_link_libraries(app PRIVATE httpp::httpp)
 ```
 
 The rest of the API follows the Python names: hooks, routers, middleware, WebSocket routes (`server::route_ws`), cookies, uploads,
@@ -843,7 +843,7 @@ log.debug("frame %d", n);                                      // the method for
 A package that wants the logger registry, `httpp::sformat`, `httpp::path` or the progress bar without shipping the HTTP stack (for
 example libspeech) depends on `httpp` at run time and does not bundle its own copy of `libhttpp_utils`:
 
-- **Build:** `find_package(httpp REQUIRED PATHS "$(python -m httpp py --cmake-dir)")` and link `httpp::utils` only (not `httpp::core`).
+- **Build:** `find_package(httpp REQUIRED PATHS "$(python -m httpp py --cmake-dir)")` and link `httpp::utils` only (not `httpp::httpp`).
 - **Do not repair it into your wheel:** `auditwheel repair --exclude libhttpp_utils.so` (Linux) / `delocate-wheel --exclude libhttpp_utils` (macOS).
   A second copy would be a second logger registry and records would be lost.
 - **Find it at run time:** an RPATH of `$ORIGIN/../httpp/sdk/lib` (`@loader_path/../httpp/sdk/lib` on macOS) on your extension, and `import httpp`

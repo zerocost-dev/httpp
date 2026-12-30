@@ -8,6 +8,7 @@ such changes are listed under **Changed**).
 ## [Unreleased]
 
 ### Changed
+- **Breaking: the CMake target is `httpp::httpp`.** `httpp::httpp_core` and `httpp::core` are removed.
 - **liburlparser and Mbed TLS are fetched by [connective](https://github.com/zerocost-dev/connective) instead of being git
   submodules** (liburlparser 2.3.5, mbedtls-python 0.3.1, which brings a newer Mbed TLS), see ADR-0143. A source build now needs git
   and network access at configure time.

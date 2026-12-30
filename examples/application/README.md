@@ -15,7 +15,7 @@ python python/main.py                              # Python, on 127.0.0.1:8000
 httpp py run python/main:app --port 9000           # Python, with the command line options
 ```
 
-For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp_core`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program:
+For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program:
 
 ```bash
 ./application                  # myapp at http://127.0.0.1:8000/

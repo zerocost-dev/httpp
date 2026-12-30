@@ -10,7 +10,7 @@ The page that explains it: [https://mohammadraziei.github.io/httpp/docs/server/e
 python python/main.py       # Python
 ```
 
-For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp_core`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program.
+For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program.
 
 It listens on `127.0.0.1:8000`. In another terminal:
 

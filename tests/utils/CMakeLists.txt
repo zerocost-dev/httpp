@@ -1,5 +1,5 @@
 # Tests of httpp_utils on its own (ADR-0086): a program that links only httpp::utils builds and runs, the library needs nothing from the
-# HTTP stack, and one process has one logger registry. None of these targets links httpp::core.
+# HTTP stack, and one process has one logger registry. None of these targets links httpp::httpp.
 
 # 1. A consumer of httpp::utils only.
 add_executable(utils_consumer utils_consumer.cpp)

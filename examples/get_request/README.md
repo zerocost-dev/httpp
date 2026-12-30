@@ -12,6 +12,6 @@ It talks to the server of [`get_route`](../get_route/), so start that one first 
 python python/main.py       # Python
 ```
 
-For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp_core`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program.
+For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program.
 
 The tests in `tests/python/test_examples.py` run every file here and check what it does.

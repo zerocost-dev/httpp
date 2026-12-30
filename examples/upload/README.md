@@ -12,7 +12,7 @@ It talks to the server of [`request_data`](../request_data/), so start that one 
 python python/main.py       # Python
 ```
 
-For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp_core`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program.
+For C++, build `cpp/main.cpp` like any program that uses httpp (CMake and `httpp::httpp`, see the [Install page](https://mohammadraziei.github.io/httpp/docs/install/)) and run the program.
 
 ## More files
 

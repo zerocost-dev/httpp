@@ -166,7 +166,7 @@ target_compile_options(httpp_utils PRIVATE
 apply_optimization_flags(httpp_utils)
 
 add_library(httpp_core ${HTTPP_LIBRARY_TYPE} ${HTTPP_CORE_SOURCES})
-add_library(httpp::core ALIAS httpp_core)
+add_library(httpp::httpp ALIAS httpp_core)
 
 # Windows/MSVC dllexport-vs-dllimport: HTTPP_API (include/httpp/export.hpp)
 # resolves to __declspec(dllexport) only when HTTPP_BUILDING_DLL is defined.
@@ -194,6 +194,7 @@ if(NOT HTTPP_BUILD_SHARED_LIBS)
 endif()
 
 set_target_properties(httpp_core PROPERTIES
+    EXPORT_NAME httpp          # httpp::httpp for consumers
     OUTPUT_NAME httpp          # libhttpp.so, libhttpp.dylib, httpp.dll (the target keeps the name httpp_core)
     PDB_NAME httpp_lib         # not httpp.pdb: the command line httpp.exe has that one
     POSITION_INDEPENDENT_CODE ON
@@ -230,7 +231,7 @@ target_compile_definitions(httpp_core PRIVATE CLI11_HAS_FILESYSTEM=0)
 
 find_package(Threads REQUIRED)
 target_link_libraries(httpp_core PUBLIC Threads::Threads)
-# PUBLIC: the public headers of httpp_core include httpp/path.hpp and httpp/logging.hpp, so everything that links httpp::core keeps
+# PUBLIC: the public headers of httpp_core include httpp/path.hpp and httpp/logging.hpp, so everything that links httpp::httpp keeps
 # working unchanged. libhttpp finds libhttpp_utils through its own RPATH (below), both in the same folder.
 target_link_libraries(httpp_core PUBLIC httpp_utils)
 target_link_libraries(httpp_core PRIVATE httpp_llhttp)

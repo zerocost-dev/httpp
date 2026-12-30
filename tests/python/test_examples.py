@@ -46,7 +46,7 @@ find_package(httpp CONFIG REQUIRED)
 
 foreach(name IN ITEMS @NAMES@)
     add_executable(${name} ${name}.cpp)
-    target_link_libraries(${name} PRIVATE httpp::httpp_core)
+    target_link_libraries(${name} PRIVATE httpp::httpp)
     if(WIN32 AND NOT CMAKE_VERSION VERSION_LESS 3.21)
         # Windows finds a DLL next to the program or on PATH, and the DLLs of httpp sit in the installed package, which is on neither
         add_custom_command(TARGET ${name} POST_BUILD

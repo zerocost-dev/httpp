@@ -19,7 +19,7 @@ execute_process(
 find_package(httpp CONFIG REQUIRED)
 
 add_executable(app main.cpp)
-target_link_libraries(app PRIVATE httpp::httpp_core)
+target_link_libraries(app PRIVATE httpp::httpp)
 
 # Windows has no rpath: copy the DLLs of httpp next to the program, as every consumer of a shared library there has to.
 if(WIN32)

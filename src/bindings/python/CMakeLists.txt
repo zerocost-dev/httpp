@@ -23,7 +23,7 @@ if(DEFINED SKBUILD)
     # into this .so's public symbols or into the Python package's headers.
     python_add_library(httpp_python MODULE "${httpp_cxx_file}" WITH_SOABI ${USE_SABI})
 
-    target_link_libraries(httpp_python PRIVATE httpp::core)
+    target_link_libraries(httpp_python PRIVATE httpp::httpp)
     if(WIN32) # httpp_py_inbox_push (in httpp_python.pyx) calls send() and WSAGetLastError() itself
         target_link_libraries(httpp_python PRIVATE ws2_32)
     endif()
@@ -105,10 +105,10 @@ if(DEFINED SKBUILD)
     # (see examples/find_httpp_via_python/ for a full working example.)
     # httpp::url is urlparser::url (ADR-0067), so the SDK carries liburlparser's shared library and its one header: the
     # exported httpp_core links it PUBLIC. Both land in the same export set as httpp_core, and so does httpp_utils (ADR-0086:
-    # logging, path, progress), which httpp_core links PUBLIC too. find_package(httpp) gives httpp::httpp_utils, httpp::httpp_core.
+    # logging, path, progress), which httpp_core links PUBLIC too. find_package(httpp) gives httpp::httpp_utils, httpp::httpp.
     # liburlparser names its own install include dir ("include", or "liburlparser/include" in its wheel), which is not where
     # this SDK keeps urlparser.h: point the exported target at httpp/sdk/include, or a consumer's find_package(httpp) fails with
-    # 'Imported target "httpp::httpp_core" includes non-existent path <prefix>/include'.
+    # 'Imported target "httpp::httpp" includes non-existent path <prefix>/include'.
     get_target_property(_urlparser_source urlparser SOURCE_DIR)
     set_target_properties(urlparser PROPERTIES INTERFACE_INCLUDE_DIRECTORIES
         "$<BUILD_INTERFACE:${_urlparser_source}/include>;$<INSTALL_INTERFACE:httpp/sdk/include>")
