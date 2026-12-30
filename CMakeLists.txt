@@ -180,6 +180,12 @@ target_compile_definitions(httpp_core PRIVATE HTTPP_BUILDING_DLL)
 # Not in the wheels: a wheel is a top-level build too, so it gets HTTPP_BUILD_TESTS by default, and a check that aborts the process belongs in a test run.
 if(HTTPP_BUILD_TESTS AND NOT DEFINED SKBUILD)
     target_compile_definitions(httpp_core PRIVATE HTTPP_BUILD_TESTS)
+    # test_httpp_cpp links libhttpp and also compiles the engine sources itself. On ELF the loader would bind libhttpp's template
+    # instantiations (the std::thread state of the network thread among them) to the program's copy, so libhttpp's thread would run the
+    # program's code and fail the loop check of ADR-0142. -Bsymbolic keeps libhttpp bound to its own definitions.
+    if(HTTPP_BUILD_SHARED_LIBS AND UNIX AND NOT APPLE)
+        target_link_options(httpp_core PRIVATE "LINKER:-Bsymbolic")
+    endif()
 endif()
 # Static archives: no dllexport/dllimport anywhere (include/httpp/export.hpp). PUBLIC, so whoever links the archive compiles the same way.
 if(NOT HTTPP_BUILD_SHARED_LIBS)
