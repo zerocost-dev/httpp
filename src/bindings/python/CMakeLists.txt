@@ -109,8 +109,9 @@ if(DEFINED SKBUILD)
     # liburlparser names its own install include dir ("include", or "liburlparser/include" in its wheel), which is not where
     # this SDK keeps urlparser.h: point the exported target at httpp/sdk/include, or a consumer's find_package(httpp) fails with
     # 'Imported target "httpp::httpp_core" includes non-existent path <prefix>/include'.
+    get_target_property(_urlparser_source urlparser SOURCE_DIR)
     set_target_properties(urlparser PROPERTIES INTERFACE_INCLUDE_DIRECTORIES
-        "$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/third_party/liburlparser/include>;$<INSTALL_INTERFACE:httpp/sdk/include>")
+        "$<BUILD_INTERFACE:${_urlparser_source}/include>;$<INSTALL_INTERFACE:httpp/sdk/include>")
     install(TARGETS httpp_utils httpp_core urlparser
         EXPORT httppTargets
         ARCHIVE DESTINATION httpp/sdk/lib COMPONENT httpp_wheel
@@ -123,7 +124,7 @@ if(DEFINED SKBUILD)
         DESTINATION httpp/sdk/include
         COMPONENT httpp_wheel
     )
-    install(FILES ${CMAKE_SOURCE_DIR}/src/third_party/liburlparser/include/urlparser.h
+    install(FILES ${_urlparser_source}/include/urlparser.h
         DESTINATION httpp/sdk/include
         COMPONENT httpp_wheel
     )

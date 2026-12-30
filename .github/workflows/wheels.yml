@@ -27,6 +27,9 @@ jobs:
         python-version: "3.11"
         cache: "pip"
 
+    - name: Check vendored connective files
+      run: pipx run --spec "connective>=0.16.0" connective sync --check
+
     - name: Build SDist
       run: pipx run build --sdist
 

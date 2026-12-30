@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
 [![C++17](https://img.shields.io/badge/C++-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
-[![CMake 3.21+](https://img.shields.io/badge/CMake-3.21+-blue.svg)](https://cmake.org/)
+[![CMake 3.26+](https://img.shields.io/badge/CMake-3.26+-blue.svg)](https://cmake.org/)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#status)
 
 </div>
@@ -77,7 +77,7 @@ installed system-wide (no `apt`, `brew` or `choco`).
 pip install httpp
 ```
 
-Requires Python 3.9 or newer. Building the C++ side on its own needs CMake 3.21+ and a C++17 compiler
+Requires Python 3.9 or newer. Building the C++ side on its own needs CMake 3.26+ and a C++17 compiler
 (see [Build from source](#build-from-source)).
 
 ## Python
@@ -691,7 +691,7 @@ Build it with the package that `pip install httpp` put in your Python environmen
 environment variables and `.env` files, terminal colors):
 
 ```cmake
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.26)
 project(app LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 
@@ -754,9 +754,11 @@ takes `--env-file FILE`, and `app.dotenv()` also reads the nearest `.env`. In Py
 
 ## Build from source
 
-Most dependencies are vendored (`llhttp`, unmodified) or git submodules
-(`mbedtls`, `liburlparser`, `asio`). The full history of the `mbedtls` submodule is large; if you only need the source, clone
-with `git clone --depth 1 --recurse-submodules --shallow-submodules`.
+Most dependencies are vendored (`llhttp`, unmodified). `asio` is a git submodule. `liburlparser` and Mbed TLS (through
+[mbedtls-python](https://github.com/MohammadRaziei/mbedtls-python)) are [connective](https://github.com/zerocost-dev/connective)
+dependencies: CMake fetches the versions pinned in `connective.lock` at configure time, so the first configure needs git and the
+network. For an offline build, point `-DFETCHCONTENT_SOURCE_DIR_LIBURLPARSER=` and `-DFETCHCONTENT_SOURCE_DIR_MBEDTLS=` at local
+checkouts (the second with its submodules).
 
 [Asio](https://think-async.com/Asio/) (header-only, used unmodified) is found in this order:
 `-DHTTPP_ASIO_INCLUDE_DIR=<dir containing asio.hpp>`, then a copy in `src/third_party/asio` (for example a
@@ -791,7 +793,7 @@ httpp is **alpha**: the API can still change between minor versions. Current lim
 - Wheels: Linux x86_64 and aarch64 (manylinux_2_28 and musllinux_1_2 each), macOS universal2, and Windows x86 and x64, all for CPython.
   The aarch64 wheels are built on native Arm runners, and every wheel runs the Python test suite once against the installed package.
   PyPy is not supported: the extension is built against CPython's stable ABI (and, for free-threaded builds, its version-specific ABI).
-  On any other platform pip builds from the source distribution, which needs CMake and Cython.
+  On any other platform pip builds from the source distribution, which needs CMake, Cython, git, Perl and network access (two dependencies are fetched).
 - cpp-httplib is no longer used: the server, the client (blocking and async) and downloads all run on our own
   engines (Asio + llhttp + mbedTLS).
 - `httpp curl` is a subset of curl (no `-C`, no `--http2`); there is no libcurl-style C API.

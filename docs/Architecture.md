@@ -52,8 +52,8 @@ The main goal: **remove the layer boundaries**, not optimize them.
 |--------|---------------|---------|----------------|
 | **llhttp** v9.4.3 | HTTP/1.1 parser for server and client | MIT | vendored in `src/third_party/llhttp` (unmodified) |
 | **Asio** (standalone) | event loop and async I/O for server and client | Boost Software License | submodule |
-| **mbedTLS** | TLS for the **client** and the **server** (https and wss, [ADR-0040](adr/0040-server-tls.md)) | Apache-2.0 (dual-licensed with GPL-2.0+) | submodule |
-| **liburlparser** | URLs | n/a | submodule |
+| **mbedTLS** | TLS for the **client** and the **server** (https and wss, [ADR-0040](adr/0040-server-tls.md)) | Apache-2.0 (dual-licensed with GPL-2.0+) | connective dependency (mbedtls-python, [ADR-0143](adr/0143-connective-dependencies.md)) |
+| **liburlparser** | URLs | n/a | connective dependency ([ADR-0143](adr/0143-connective-dependencies.md)) |
 | **CLI11** 2.5.0 | the command line of the `httpp` executable and of `httpp::application` ([ADR-0041](adr/0041-command-line.md), [ADR-0130](adr/0130-application.md)); never in a public header | BSD-3-Clause | vendored single header `src/third_party/CLI11` |
 | **stb_inflate**, **stb_deflate** | gzip and deflate for request and response bodies | MIT or public domain | vendored in `src/third_party` (taken through libstb) |
 | **Swagger UI** (`swagger-ui-bundle.js`, css) | the page of the `swagger` mountable, compiled in ([ADR-0007](adr/0007-openapi-and-swagger.md)) | Apache-2.0 | vendored in `src/third_party/swagger-ui` |

@@ -7,6 +7,13 @@ such changes are listed under **Changed**).
 
 ## [Unreleased]
 
+### Changed
+- **liburlparser and Mbed TLS are fetched by [connective](https://github.com/zerocost-dev/connective) instead of being git
+  submodules** (liburlparser 2.3.5, mbedtls-python 0.3.1, which brings a newer Mbed TLS), see ADR-0143. A source build now needs git
+  and network access at configure time.
+- CMake 3.26 or newer is required (was 3.21).
+- `version.py` is replaced by `connective version`.
+
 ## [0.12.0] - 2026-12-20
 
 ### Fixed

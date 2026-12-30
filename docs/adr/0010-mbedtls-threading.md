@@ -1,7 +1,7 @@
 # ADR-0010: Mbed TLS thread safety: `MBEDTLS_THREADING_C` plus an alt layer on Windows
 
 - **Status:** accepted
-- **Source:** `cmake/httpp_mbedtls_config.h`, `src/core/mbedtls_threading.cpp`, `src/core/mbedtls_alt/`
+- **Source:** `src/core/mbedtls_threading.cpp`; the configuration and `threading_alt.h` are in mbedtls-python ([ADR-0143](0143-connective-dependencies.md))
 
 ## Context
 

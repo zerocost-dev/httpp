@@ -105,6 +105,7 @@ texts kept, in order, as its parts. Numbers are not renumbered, so there are gap
 | [0140](0140-with-tls-option.md) | `HTTPP_WITH_TLS` (default ON): Mbed TLS is optional; OFF swaps one translation unit for a stub, https and `server::tls()` report that the build has no TLS; the WebSocket handshake has its own SHA-1 |
 | [0141](0141-reverse-proxy.md) | `httpp::reverse_proxy`: a streaming reverse proxy as a mountable part; `body_sink::hold` and `response::stream_async` give back-pressure without a blocked thread; `server::forward` mounts a subtree for every method; WebSocket and other upgrades become a byte pipe | accepted |
 | [0142](0142-loop-ownership.md) | Objects bound to an event loop belong to the loop: `loop_handle`, `loop_ref` (no strong reference outside the loop) and a check where they are destroyed | accepted |
+| [0143](0143-connective-dependencies.md) | liburlparser and Mbed TLS are connective dependencies, `connective version` replaces `version.py` | accepted |
 | [0109](0109-download-on-retry-and-the-download-retry-flags.md) | `download::on_retry` and `httpp download --retry/--retry-delay/--retry-connrefused` (also without `-o`); one shared warning function with `curl`; `-q` hides it | implemented (C++) |
 
 ## Not decided yet

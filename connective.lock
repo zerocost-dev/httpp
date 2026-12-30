@@ -1,0 +1,65 @@
+# DO NOT EDIT: connective.lock is written by connective. Commit it.
+# After changing the settings run `cnv sync`; for newer dependency versions run `cnv deps update`.
+
+schema = 1
+
+[connective]
+version = "0.16.0"
+settings = "pyproject.toml"
+declared = "59ab9626e0eea099918fc0fd6e535a2d160910ffe6db014a42224cb4db28b9b3"
+
+[vendor.files]
+"ConnectiveDeps.cmake" = "sha256:49614d7f2b345e3cbe8dcbf1063d4698dd01c80a9639c30de7f0530d81c117e2"
+"connective-config.cmake" = "sha256:f072d356c623691ecb7fd9bec35a9b5318d4c30f3dcf39f0c00766b11756722c"
+"dispatch.hpp" = "sha256:33e707b8c96b979ca429e7a9c29311c3063f9a6898f53066977ee71701fa8ba0"
+"nanobind.hpp" = "sha256:d5cdbe5131a40d37681e21c06ab64608540267f1296e893000b247bf16dc9085"
+
+[deps.liburlparser]
+tag      = "v2.3.5"
+provider = "fetch"
+commit   = "723b80dc9a56201edf90792d62f847d33933e7c1"
+
+[deps.mbedtls]
+tag      = "v0.3.1"
+provider = "fetch"
+commit   = "65e2ec8b553032c1adb821b68cbec0c4e9032445"
+
+[deps.liburlparser.settings]
+description = ""
+version_spec = ">=2.3.5,<3"
+targets = ["urlparser"]
+find_package = "liburlparser"
+optional = false
+prefer_provider = ""
+runtime = false
+buildtime = true
+null_keys = ["python"]
+
+[deps.liburlparser.settings.fetch]
+url = "https://github.com/MohammadRaziei/liburlparser.git"
+tag_format = "v%s"
+
+[deps.liburlparser.settings.fetch.build_options]
+BUILD_PYTHON = "OFF"
+URLPARSER_SHARED = "ON"
+URLPARSER_PSL = "OFF"
+
+[deps.mbedtls.settings]
+description = ""
+version_spec = ">=0.3.1,<0.4"
+targets = ["mbedtls", "mbedx509"]
+find_package = "MbedTLS"
+optional = false
+prefer_provider = ""
+runtime = false
+buildtime = true
+null_keys = ["python"]
+
+[deps.mbedtls.settings.fetch]
+url = "https://github.com/MohammadRaziei/mbedtls-python.git"
+tag_format = "v%s"
+submodules = true
+
+[deps.mbedtls.settings.fetch.build_options]
+MBEDTLS_CPP_SHARED = "OFF"
+MBEDTLS_CPP_INSTALL = "OFF"

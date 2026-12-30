@@ -1,7 +1,7 @@
 # third_party
 
-Vendored dependencies. Each is either a committed file (`indicators`, `llhttp`, `stb_inflate`, `stb_deflate`) or a git submodule built from source (`mbedtls`,
-`liburlparser`, `asio`), never a system package.
+Vendored dependencies. Each is either a committed file (`indicators`, `llhttp`, `stb_inflate`, `stb_deflate`) or a git submodule (`asio`), never a system package.
+`liburlparser` and Mbed TLS are not in this folder any more: connective fetches them (ADR-0143).
 
 ## llhttp
 

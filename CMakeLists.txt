@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.26)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")
 include(DynamicVersion)
@@ -43,11 +43,7 @@ endif()
 set(HTTPP_SOURCE_DIR ${PROJECT_SOURCE_DIR})
 
 # --- httpp C++ core ---
-# mbedtls is a git submodule at src/third_party/mbedtls (built from
-# source, no system package). It is included only from src/core/*.cpp,
-# never from a public include/httpp/*.hpp header, and is compiled with
-# hidden visibility so it never leaks into the httpp .so/.a's public
-# symbols.
+# Mbed TLS is included only from src/core/*.cpp, never from a public include/httpp/*.hpp header, and linked PRIVATE and static.
 file(GLOB HTTPP_CORE_SOURCES ${PROJECT_SOURCE_DIR}/src/core/*.cpp)
 # TLS is one translation unit behind an internal interface (internal/tls_session.hpp): the Mbed TLS one, or the one that refuses everything.
 if(HTTPP_WITH_TLS)
@@ -82,75 +78,29 @@ embed_files(
         file_browser_html       ${PROJECT_SOURCE_DIR}/src/assets/file_browser.html
 )
 
-# liburlparser (git submodule, built from source - no system package) does the real URL parsing
-# (scheme/host/port/path, IPv4/IPv6). Its url type IS httpp::url (ADR-0067), so <httpp/url.hpp>
-# includes <urlparser.h> and the library is linked PUBLIC. It is built SHARED on purpose: the Public
-# Suffix List is process-wide state (urlparser::psl::instance()), and a static copy inside libhttpp
-# plus another in the application would be two lists, so httpp::fetch_public_suffix_list() would load into
-# the wrong one. It is built without the embedded list (httpp never needs it; the function loads one on demand).
-set(BUILD_PYTHON OFF CACHE BOOL "" FORCE)
-set(URLPARSER_SHARED ON CACHE BOOL "" FORCE)
-set(URLPARSER_PSL OFF CACHE BOOL "" FORCE)
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-add_subdirectory(${PROJECT_SOURCE_DIR}/src/third_party/liburlparser)
+# liburlparser and Mbed TLS (through mbedtls-python) are connective dependencies: fetched by tag and built from source with the rest
+# (ADR-0143). [tool.connective.deps] in pyproject.toml declares them, connective.lock pins them; CMake needs no Python package for this.
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake/vendor/connective")
+include(ConnectiveDeps)
+connective_deps_load(ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 
+# liburlparser does the real URL parsing (scheme/host/port/path, IPv4/IPv6). Its url type IS httpp::url (ADR-0067), so <httpp/url.hpp>
+# includes <urlparser.h> and the library is linked PUBLIC. It is built SHARED on purpose: the Public Suffix List is process-wide state
+# (urlparser::psl::instance()), and a static copy inside libhttpp plus another in the application would be two lists, so
+# httpp::fetch_public_suffix_list() would load into the wrong one. It is built without the embedded list (the function loads one on demand).
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+connective_resolve_dep(liburlparser)
+
+# TLS (src/core/tls_session.cpp): Mbed TLS, static, nothing of it installed. mbedtls-python owns the configuration (thread safety,
+# ADR-0010) and generates the sources (needs Python 3 with jsonschema and jinja2, and Perl).
 if(HTTPP_WITH_TLS)
-    # mbedtls (TLS support for HTTPS: src/core/tls_session.cpp).
-    set(ENABLE_PROGRAMS OFF CACHE BOOL "" FORCE)
-    set(ENABLE_TESTING OFF CACHE BOOL "" FORCE)
-    set(MBEDTLS_FATAL_WARNINGS OFF CACHE BOOL "" FORCE)
-    set(USE_STATIC_MBEDTLS_LIBRARY ON CACHE BOOL "" FORCE)
-    set(USE_SHARED_MBEDTLS_LIBRARY OFF CACHE BOOL "" FORCE)
-    # mbedtls's codegen'd sources (library/error.c,
-    # tf-psa-crypto/core/psa_crypto_driver_wrappers_no_static.c, etc.) must
-    # exist on disk before add_subdirectory() below runs. mbedtls generates
-    # them itself via its own GEN_FILES option on Linux/macOS, but defaults
-    # GEN_FILES OFF on any Windows host (assuming a release tarball with these
-    # files already bundled). We build mbedtls from a git submodule, which
-    # never has them on any platform, so we generate them ourselves here,
-    # unconditionally, using mbedtls's own official scripts - the approach
-    # mbedtls's maintainers recommend: https://github.com/Mbed-TLS/mbedtls/issues/10678.
-    # Requires Python 3 and Perl on PATH (both are already required to build
-    # mbedtls from a git checkout, per its own documentation).
-    set(_httpp_mbedtls_dir ${PROJECT_SOURCE_DIR}/src/third_party/mbedtls)
-    find_package(Python3 COMPONENTS Interpreter REQUIRED)
-    execute_process(
-        COMMAND ${Python3_EXECUTABLE} framework/scripts/make_generated_files.py
-        WORKING_DIRECTORY ${_httpp_mbedtls_dir}/tf-psa-crypto
-        RESULT_VARIABLE _httpp_mbedtls_gen_result
-    )
-    if(NOT _httpp_mbedtls_gen_result EQUAL 0)
-        message(FATAL_ERROR "Failed to generate tf-psa-crypto sources (exit ${_httpp_mbedtls_gen_result})")
-    endif()
-    execute_process(
-        COMMAND ${Python3_EXECUTABLE} scripts/make_generated_files.py
-        WORKING_DIRECTORY ${_httpp_mbedtls_dir}
-        RESULT_VARIABLE _httpp_mbedtls_gen_result
-    )
-    if(NOT _httpp_mbedtls_gen_result EQUAL 0)
-        message(FATAL_ERROR "Failed to generate mbedtls sources (exit ${_httpp_mbedtls_gen_result})")
-    endif()
-    # mbedtls's own install() rules are unconditional unless this is forced ON
-    # (its "am I a subproject" auto-detection doesn't reliably suppress them);
-    # httpp links it in statically and never re-exports its headers/libs, so
-    # nothing from mbedtls itself belongs in the installed wheel.
-    set(DISABLE_PACKAGE_CONFIG_AND_INSTALL ON CACHE BOOL "" FORCE)
-    # Thread safety of Mbed TLS: its process-wide state (PSA random generator, key slots) is only locked when the
-    # threading layer is enabled, and httpp does TLS on many threads. See cmake/httpp_mbedtls_config.h.
     option(HTTPP_MBEDTLS_THREADING_ALT "Use the alt threading layer (always on for Windows) instead of pthread" OFF)
-    if(HTTPP_MBEDTLS_THREADING_ALT)
-        add_compile_definitions(HTTPP_MBEDTLS_THREADING_ALT)
-    endif()
-    set(TF_PSA_CRYPTO_USER_CONFIG_FILE ${PROJECT_SOURCE_DIR}/cmake/httpp_mbedtls_config.h CACHE FILEPATH "" FORCE)
-    find_package(Threads REQUIRED)
-    set(LINK_WITH_PTHREAD ON CACHE BOOL "" FORCE)
-    # threading_alt.h (the alt layer's types) must be found by every Mbed TLS source (it builds several object libraries
-    # that do not see each other's include paths) and by everything that includes its headers: a directory-level include
-    # path, inherited by the subdirectories added below, reaches all of them.
-    if(WIN32 OR HTTPP_MBEDTLS_THREADING_ALT)
-        include_directories(${PROJECT_SOURCE_DIR}/src/core/mbedtls_alt)
-    endif()
-    add_subdirectory(${PROJECT_SOURCE_DIR}/src/third_party/mbedtls)
+    set(MBEDTLS_CPP_THREADING_ALT ${HTTPP_MBEDTLS_THREADING_ALT} CACHE BOOL "" FORCE)
+    connective_resolve_dep(mbedtls)
+endif()
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    connective_deps_record_target()
 endif()
 
 # llhttp (vendored release C sources, unmodified, no Node needed): the HTTP/1.x parser of the async
