@@ -5,7 +5,7 @@ requires = [
     "cython-cmake",
     "jsonschema",
     "jinja2",
-    "connective>=0.17.0",  # the version (see [[tool.dynamic-metadata]])
+    "connective>=0.17.1",  # the version (see [[tool.dynamic-metadata]])
 ]
 build-backend = "scikit_build_core.build"
 

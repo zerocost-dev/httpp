@@ -4,7 +4,7 @@
 schema = 1
 
 [connective]
-version = "0.17.0"
+version = "0.17.1"
 settings = "pyproject.toml"
 declared = "59ab9626e0eea099918fc0fd6e535a2d160910ffe6db014a42224cb4db28b9b3"
 
