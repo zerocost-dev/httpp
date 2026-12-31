@@ -6,15 +6,15 @@ schema = 1
 [connective]
 version = "0.17.1"
 settings = "pyproject.toml"
-declared = "59ab9626e0eea099918fc0fd6e535a2d160910ffe6db014a42224cb4db28b9b3"
+declared = "d4c456e83a710ab86de7d8be458e6c0234801a04fb1d44dba925a959381dec3e"
 
 [vendor.files]
 "ConnectiveDeps.cmake" = "sha256:49614d7f2b345e3cbe8dcbf1063d4698dd01c80a9639c30de7f0530d81c117e2"
 
 [deps.liburlparser]
-tag      = "v2.3.5"
+tag      = "v2.3.6"
 provider = "fetch"
-commit   = "723b80dc9a56201edf90792d62f847d33933e7c1"
+commit   = "233570c7e3b6e99a6c9ce551074c5d9fbc6e0d40"
 
 [deps.mbedtls]
 tag      = "v0.3.1"
@@ -23,7 +23,7 @@ commit   = "65e2ec8b553032c1adb821b68cbec0c4e9032445"
 
 [deps.liburlparser.settings]
 description = ""
-version_spec = ">=2.3.5,<3"
+version_spec = ">=2.3.6,<3"
 targets = ["urlparser"]
 find_package = "liburlparser"
 optional = false

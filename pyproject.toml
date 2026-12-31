@@ -105,7 +105,7 @@ path = "cmake/vendor"
 modules = ["deps"]
 
 [tool.connective.deps.liburlparser]
-version-spec = ">=2.3.5,<3"
+version-spec = ">=2.3.6,<3"
 targets = ["urlparser"]
 find-package = "liburlparser"
 fetch.url = "https://github.com/MohammadRaziei/liburlparser.git"
