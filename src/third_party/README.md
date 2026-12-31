@@ -25,7 +25,7 @@ https://github.com/yhirose/cpp-httplib
 ## asio
 
 A git submodule (`asio/`, <https://github.com/chriskohlhoff/asio>) pinned to the tag
-`asio-1-34-2`. It is header-only and used unmodified, for the event loop in
+`asio-1-40-0`. It is header-only and used unmodified, for the event loop in
 `src/core/async_server.cpp` and `src/core/async_http.cpp` (epoll on Linux, kqueue on macOS,
 IOCP on Windows), built with `ASIO_STANDALONE`. Boost Software License 1.0.
 
@@ -33,7 +33,7 @@ The top-level `CMakeLists.txt` looks for Asio in this order:
 
 1. `-DHTTPP_ASIO_INCLUDE_DIR=<directory containing asio.hpp>` (offline builds, packagers)
 2. this submodule: `src/third_party/asio/asio/include` (or a plain copy in `src/third_party/asio/include`)
-3. otherwise it downloads Asio 1.34.2 at configure time (about 3 MB, pinned by SHA-256), so a source
+3. otherwise it downloads Asio 1.40.0 at configure time (about 3 MB, pinned by SHA-256), so a source
    tree without submodules, such as an sdist, still builds.
 
 To move to another Asio version, check out its tag in the submodule and commit the new pointer (also

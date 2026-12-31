@@ -762,7 +762,7 @@ checkouts (the second with its submodules).
 
 [Asio](https://think-async.com/Asio/) (header-only, used unmodified) is found in this order:
 `-DHTTPP_ASIO_INCLUDE_DIR=<dir containing asio.hpp>`, then a copy in `src/third_party/asio` (for example a
-git submodule), then it is downloaded at configure time (about 3 MB, pinned to 1.34.2 by SHA-256). Offline
+git submodule), then it is downloaded at configure time (about 3 MB, pinned to 1.40.0 by SHA-256). Offline
 builds should pass the first option. See [`src/third_party/README.md`](src/third_party/README.md#asio).
 
 ```sh
