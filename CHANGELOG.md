@@ -5,15 +5,23 @@ All notable changes to httpp are documented here. The format follows
 [Semantic Versioning](https://semver.org/) (while the major version is 0, a minor release may still change an API;
 such changes are listed under **Changed**).
 
-## [Unreleased]
+## [0.13.0] - 2026-12-31
+
+### Added
+- **Sparse matrix multiplication with `@`.** Sparse matrices now support the Python `__matmul__` operator.
+- **`idle_count()` for the worker pool.** The API reports the number of idle workers.
 
 ### Changed
 - **Breaking: the CMake target is `httpp::httpp`.** `httpp::httpp_core` and `httpp::core` are removed.
 - **liburlparser and Mbed TLS are fetched by [connective](https://github.com/zerocost-dev/connective) instead of being git
-  submodules** (liburlparser 2.3.5, mbedtls-python 0.3.1, which brings a newer Mbed TLS), see ADR-0143. A source build now needs git
+  submodules** (liburlparser 2.3.6, mbedtls-python 0.3.1, which brings a newer Mbed TLS), see ADR-0143. A source build now needs git
   and network access at configure time.
 - CMake 3.26 or newer is required (was 3.21).
 - `version.py` is replaced by `connective version`.
+
+### Fixed
+- The CMake test build now binds `libhttpp` to its own symbols.
+- Reverse proxy tests no longer pass user-controlled text as a format string.
 
 ## [0.12.0] - 2026-12-20
 

@@ -38,7 +38,7 @@
  *============================================================================*/
 
 #define HTTPP_VERSION_MAJOR 0
-#define HTTPP_VERSION_MINOR 12
+#define HTTPP_VERSION_MINOR 13
 #define HTTPP_VERSION_PATCH 0
 
 /*==============================================================================
