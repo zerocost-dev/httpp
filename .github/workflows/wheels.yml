@@ -28,7 +28,7 @@ jobs:
         cache: "pip"
 
     - name: Check vendored connective files
-      run: pipx run --spec "connective>=0.16.0" connective sync --check
+      run: pipx run --spec "connective==0.17.1" connective sync --check
 
     - name: Build SDist
       run: pipx run build --sdist

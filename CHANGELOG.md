@@ -8,7 +8,6 @@ such changes are listed under **Changed**).
 ## [0.13.0] - 2026-12-31
 
 ### Added
-- **Sparse matrix multiplication with `@`.** Sparse matrices now support the Python `__matmul__` operator.
 - **`idle_count()` for the worker pool.** The API reports the number of idle workers.
 
 ### Changed
