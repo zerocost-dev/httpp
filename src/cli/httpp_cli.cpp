@@ -11,6 +11,8 @@
 // macOS 10.13 limits apply here too: no std::filesystem, the file system goes through httpp::path (ADR-0054).
 
 #include <algorithm>
+#include <cstdio>
+#include <cstdlib>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -149,7 +151,20 @@ int main(int argc, char** argv) {
     }
 
     for (const auto& command : commands) {
-        if (command->parsed()) return command->run(argc);
+        if (!command->parsed()) continue;
+        const int code = command->run(argc);
+        // TODO: temporary workaround for an intermittent SIGSEGV of `httpp download` in CI (cp315t musllinux aarch64,
+        // exit status -11 after the body was printed). The cause is not confirmed. Remove this once a backtrace has
+        // shown it and the network engines can be shut down safely.
+        // The network threads of a one-shot transfer are still running here (their engines are leaked on purpose), so
+        // skip static destruction: it could pull objects out from under them.
+        if (command->name() == "download" || command->name() == "curl") {
+            std::cout.flush();
+            std::cerr.flush();
+            std::fflush(nullptr);
+            std::_Exit(code);
+        }
+        return code;
     }
 
     std::cout << app.help() << std::flush;
