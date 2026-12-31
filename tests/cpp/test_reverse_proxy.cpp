@@ -293,8 +293,11 @@ UTEST(reverse_proxy, a_dot_dot_segment_is_refused) {
     testutil::local_server up(upstream_routes);
     testutil::local_server front([&](httpp::server& s) { httpp::reverse_proxy(up.url("/v1")).mount(s, "/api"); });
     httpp::client c(front.url());
-    ASSERT_EQ(400, c.get("/api/%2e%2e/echo").status);
-    ASSERT_EQ(400, c.get("/api/a/%2E%2E/%2e%2e/echo").status);
+    // In variables: utest puts the text of an assertion into a printf format, where "%2e" would be read as a conversion.
+    const char* one = "/api/%2e%2e/echo";
+    const char* two = "/api/a/%2E%2E/%2e%2e/echo";
+    ASSERT_EQ(400, c.get(one).status);
+    ASSERT_EQ(400, c.get(two).status);
 }
 
 UTEST(reverse_proxy, settings_are_checked) {
