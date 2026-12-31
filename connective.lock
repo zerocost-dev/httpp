@@ -4,12 +4,12 @@
 schema = 1
 
 [connective]
-version = "0.17.1"
+version = "0.18.0"
 settings = "pyproject.toml"
 declared = "d4c456e83a710ab86de7d8be458e6c0234801a04fb1d44dba925a959381dec3e"
 
 [vendor.files]
-"ConnectiveDeps.cmake" = "sha256:49614d7f2b345e3cbe8dcbf1063d4698dd01c80a9639c30de7f0530d81c117e2"
+"ConnectiveDeps.cmake" = "sha256:7df11abd53d725b1598a019369e8bc5a2c1747e309f5df9b0b99132e5c479309"
 
 [deps.liburlparser]
 tag      = "v2.3.6"

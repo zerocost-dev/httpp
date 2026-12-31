@@ -5,7 +5,7 @@ requires = [
     "cython-cmake",
     "jsonschema",
     "jinja2",
-    "connective>=0.17.1",  # the version (see [[tool.dynamic-metadata]])
+    "connective>=0.18.0",  # the version (see [[tool.dynamic-metadata]])
 ]
 build-backend = "scikit_build_core.build"
 
@@ -124,7 +124,7 @@ fetch.build-options = {MBEDTLS_CPP_SHARED = "OFF", MBEDTLS_CPP_INSTALL = "OFF"}
 skip = "*i686*"
 test-command = "pytest {project}/tests -o faulthandler_timeout=120 --timeout=600 --timeout-method=thread --durations=20 --maxfail=3 --tb=short -rf -m \"not cpp\" -v"
 test-extras = ["test"]
-before-build = 'pip install "connective[repair]>=0.17.1"'
+before-build = 'pip install "connective[repair]>=0.18.0"'
 repair-wheel-command = "connective repair -w {dest_dir} {wheel}"
 
 [tool.cibuildwheel.macos]
