@@ -61,6 +61,12 @@ public:
         if (scout_.joinable()) scout_.join();
     }
 
+    // Threads asleep right now. For tests: it lets them wait for a state instead of guessing how long it takes.
+    std::size_t idle_count() {
+        std::lock_guard<std::mutex> lk(mu_);
+        return idle_.size();
+    }
+
 private:
     // One per sleeping thread. Sleepers form a stack: the thread that went to sleep last wakes first,
     // so a light load stays on one or two hot threads instead of rotating through all of them (every

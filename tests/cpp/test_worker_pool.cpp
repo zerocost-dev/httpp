@@ -27,6 +27,16 @@ struct open_on_exit {
     }
 };
 
+// True once `n` threads are asleep. The limit only keeps a broken pool from hanging the suite.
+bool wait_until_idle(worker_pool& pool, std::size_t n) {
+    const auto limit = std::chrono::steady_clock::now() + 10s;
+    while (pool.idle_count() != n) {
+        if (std::chrono::steady_clock::now() > limit) return false;
+        std::this_thread::yield();
+    }
+    return true;
+}
+
 } // namespace
 
 UTEST(worker_pool, runs_every_job) {
@@ -45,10 +55,11 @@ UTEST(worker_pool, refuses_jobs_after_shutdown) {
 }
 
 UTEST(worker_pool, a_light_sequential_load_stays_on_few_threads) {
-    worker_pool pool(8, 8);
     std::mutex mu;
     std::set<std::thread::id> seen;
+    worker_pool pool(8, 8);
     for (int i = 0; i < 300; ++i) {
+        ASSERT_TRUE(wait_until_idle(pool, 8)); // every thread asleep: the choice of who wakes is the pool's alone
         std::promise<void> done;
         auto f = done.get_future();
         pool.enqueue([&] {
@@ -56,9 +67,8 @@ UTEST(worker_pool, a_light_sequential_load_stays_on_few_threads) {
             done.set_value();
         });
         f.wait();
-        std::this_thread::sleep_for(200us); // the worker goes back to sleep before the next job
     }
-    ASSERT_TRUE(seen.size() <= 3u); // the old first-in first-out wake-up rotated through all 8
+    ASSERT_EQ(1u, seen.size()); // last in, first out; first in, first out would use all 8
 }
 
 UTEST(worker_pool, queued_jobs_do_not_wait_behind_a_blocked_thread) {
